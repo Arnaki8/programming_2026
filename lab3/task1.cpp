@@ -3,36 +3,21 @@
 // Дана последовательность натуральных чисел {aj}j=1...n (n<=10000). 
 // Если в последовательности нет ни одного простого числа, упорядочить последовательность по неубыванию.
 
-bool isPrime(int num) {
-    if (num <= 1) {
-        return false;
-    }
+const int MAXN = 10000;
+int a[MAXN];
 
-    for (int d = 2; d * d <= num; ++d) {
-        if (num % d == 0) {
-            return false;
-        }
+bool isPrime(int x) {
+    if (x < 2) return false;
+    for (long long d = 2; d * d <= x; ++d) {
+        if (x % d == 0) return false;
     }
     return true;
 }
 
-
-
 int main() {
-
-    const int NMax = 10000;
-    int n;  
+    int n;
     std::cin >> n;
-
-    if (n < 1 || n > NMax) {
-        std::cerr << "Not valid number of elements" << std::endl;
-        return 1;
-    }
-
-    int a[NMax];
-    for (int i = 0; i < n; ++i) {
-        std::cin >> a[i];
-    }
+    for (int i = 0; i < n; ++i) std::cin >> a[i];
 
     bool hasPrime = false;
     for (int i = 0; i < n; ++i) {
@@ -42,24 +27,23 @@ int main() {
         }
     }
 
-
     if (!hasPrime) {
+        // Пузырьковая сортировка по неубыванию
         for (int i = 0; i < n - 1; ++i) {
             for (int j = 0; j < n - 1 - i; ++j) {
                 if (a[j] > a[j + 1]) {
-                    int p = a[j];
+                    int tmp = a[j];
                     a[j] = a[j + 1];
-                    a[j + 1] = p;
+                    a[j + 1] = tmp;
                 }
             }
         }
     }
 
-    for (int i = 0; i < n; i = i + 1) {
-        std::cout << a[i] << " ";
+    for (int i = 0; i < n; ++i) {
+        if (i > 0) std::cout << ' ';
+        std::cout << a[i];
     }
-    std::cout << std::endl;
-
+    
     return 0;
-
 }
