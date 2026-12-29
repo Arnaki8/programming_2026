@@ -23,7 +23,7 @@ std::string toLowerStr(const std::string& s) {
 
 bool isVowel(char c) {
     char lc = toLowerChar(c);
-    // Гласные английские буквы (y считаем гласной).
+
     return (lc == 'a' || lc == 'e' || lc == 'i' || lc == 'o' || lc == 'u' || lc == 'y');
 }
 
